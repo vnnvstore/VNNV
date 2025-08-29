@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>VNNV - Loading</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Loader Interface -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <img src="logo.png" alt="VNNV Logo" class="rotating-logo">
+      <div class="loading-text">VNNV</div>
+      <div class="loading-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content (Hidden Initially) -->
+  <div id="main-content" style="display: none;">
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+      <a href="#">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Header -->
+    <header>
+      <div class="logo-title">
+        <img src="menu.png" alt="Menu" class="menu-icon" id="menu-button">
+        <img src="logo.png" alt="Logo" class="logo">
+        <img src="title.png" alt="Title" class="title">
+        <img src="search.png" alt="Search" class="search-icon" onclick="toggleSearch()" title="Search"
+          style="cursor: pointer;">
+        <img src="cart.png" alt="Cart" class="cart-icon" onclick="showCart()" style="cursor: pointer;">
+      </div>
+    </header>
+
+
+
+    <!-- Categories -->
+    <section class="categories">
+      <a href="#shop" class="category active" onclick="filterProducts('all')">All Products</a>
+      <a href="#tshirts" class="category" onclick="filterProducts('tshirt')">T-Shirts</a>
+      <a href="#pants" class="category" onclick="filterProducts('pants')">Pants</a>
+      <a href="#ensembles" class="category" onclick="filterProducts('ensembles')">Ensembles</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="shop">
+      <div class="product" data-category="tshirt" data-name="Premium T-Shirt">
+        <div class="product-image-wrapper"><img src="images/tshirt-1.jpg" alt="Premium T-Shirt"></div>
+        <div class="product-info">
+          <h3 class="product-name"> T-Shirt NIKE OVERSIZE </h3>
+          <p class="product-price">2500 DA</p>
+          <button onclick="openProductPage(this)">BUY</button>
+        </div>
+      </div>
+
+      <div class="product" data-category="pants" data-name="Cargo Pants">
+        <div class="product-image-wrapper"><img src="images/pants-1.jpg" alt="Cargo Pants"></div>
+        <div class="product-info">
+          <h3 class="product-name">NIKE TRACKPANTS </h3>
+          <p class="product-price">2500 DA</p>
+          <button onclick="openProductPage(this)">BUY</button>
+        </div>
+      </div>
+
+      <div class="product" data-category="ensembles" data-name="Complete Outfit">
+        <div class="product-image-wrapper"><img src="images/ensemble-1.jpg" alt="Complete Outfit"></div>
+        <div class="product-info">
+          <h3 class="product-name">ENSSEMBLE NIKE </h3>
+          <p class="product-price">4500 DA</p>
+          <button onclick="openProductPage(this)">BUY</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="padding: 20px; max-width: 600px; margin: auto; text-align: center;">
+      <h2>About Us</h2>
+      <p>VNNV is a modern clothing & accessories store offering high-quality products at competitive prices. Thank you
+        for choosing us!</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding: 20px; max-width: 600px; margin: auto; text-align: center;">
+      <h2>Contact Us</h2>
+      <p>📞 Phone: 0784692839 </p>
+      <p>📧 Email: vnnv.store@gmail.com </p>
+    </section>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="product-modal">
+      <div class="product-modal-content">
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <img src="menu.png" alt="Menu" class="modal-menu-icon">
+          <div class="modal-brand">VNNV</div>
+          <div class="modal-icons">
+            <img src="search.png" alt="Search" class="modal-search-icon">
+            <img src="cart.png" alt="Cart" class="modal-cart-icon">
+            <button class="close-modal" onclick="closeProductModal()">&times;</button>
+          </div>
+        </div>
+
+        <!-- Product Images Section -->
+        <div class="product-images">
+          <div class="main-image" onclick="openImageViewer()">
+            <img id="main-product-image" src="" alt="Product">
+          </div>
+          <div class="thumbnail-images">
+            <img class="thumb-img active" src="" alt="صورة 1" id="thumb-1" onclick="changeMainImage(this)">
+            <img class="thumb-img" src="" alt="صورة 2" id="thumb-2" onclick="changeMainImage(this)">
+            <img class="thumb-img" src="" alt="صورة 3" id="thumb-3" onclick="changeMainImage(this)">
+            <img class="thumb-img" src="" alt="صورة 4" id="thumb-4" onclick="changeMainImage(this)">
+          </div>
+        </div>
+
+        <!-- Product Info Section -->
+        <div class="product-info-section">
+          <div class="brand-name">VNNV</div>
+          <h1 id="product-title" class="product-title">Product Name</h1>
+
+          <div class="product-price-section">
+            <span id="product-price" class="price">$0.00</span>
+          </div>
+
+          <div class="tax-info">
+            Taxes included. <span class="shipping-link">Shipping</span> calculated at checkout.
+          </div>
+
+          <!-- Size Selection -->
+          <div class="size-section">
+            <label class="size-label">SIZE</label>
+            <div class="size-options">
+              <button class="size-btn" data-size="S" onclick="selectSize(this)">S</button>
+              <button class="size-btn" data-size="M" onclick="selectSize(this)">M</button>
+              <button class="size-btn" data-size="L" onclick="selectSize(this)">L</button>
+              <button class="size-btn" data-size="XL" onclick="selectSize(this)">XL</button>
+              <button class="size-btn" data-size="XXL" onclick="selectSize(this)">XXL</button>
+            </div>
+            <div class="size-guide">
+              <span class="size-guide-link">SIZE GUIDE</span>
+            </div>
+          </div>
+
+          <!-- Quantity Selection -->
+          <div class="quantity-section">
+            <label class="quantity-label">Quantity:</label>
+            <div class="quantity-controls">
+              <button class="qty-btn" onclick="decreaseQty()">-</button>
+              <input type="number" id="quantity" value="1" min="1" readonly>
+              <button class="qty-btn" onclick="increaseQty()">+</button>
+            </div>
+          </div>
+
+
+          <!-- Purchase Buttons -->
+          <div class="purchase-buttons">
+            <button class="order-btn" onclick="placeOrder()">طلب</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="image-viewer" class="image-viewer">
+      <div class="image-viewer-content">
+        <button class="close-viewer" onclick="closeImageViewer()">&times;</button>
+        <button class="nav-arrow nav-arrow-left" onclick="previousImage()">❮</button>
+        <img id="viewer-image" src="" alt="Product Image">
+        <button class="nav-arrow nav-arrow-right" onclick="nextImage()">❯</button>
+        <div class="image-counter">
+          <span id="current-image-index">1</span> / <span id="total-images">4</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div id="order-modal" class="order-modal">
+      <div class="order-modal-content">
+        <div class="order-header">
+          <h2>معلومات الطلب</h2>
+          <button class="close-order-modal" onclick="closeOrderModal()">&times;</button>
+        </div>
+
+        <div class="order-form-container">
+          <div class="selected-product-info">
+            <div class="selected-product-image">
+              <img id="order-product-image" src="" alt="Product">
+            </div>
+            <div class="selected-product-details">
+              <h3 id="order-product-name">اسم المنتج</h3>
+              <p id="order-product-price">0 DA</p>
+              <p id="order-product-size">المقاس: غير محدد</p>
+              <p id="order-product-qty">الكمية: 1</p>
+            </div>
+          </div>
+
+          <form class="order-form" onsubmit="submitOrder(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">الاسم *</label>
+                <input type="text" id="first-name" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="last-name">اللقب *</label>
+                <input type="text" id="last-name" name="lastName" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone-number">رقم الهاتف *</label>
+              <input type="tel" id="phone-number" name="phone" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="order-wilaya">الولاية *</label>
+                <select id="order-wilaya" name="wilaya" required onchange="updateOrderCommunes()">
+                  <option value="">اختر الولاية</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="order-commune">البلدية *</label>
+                <select id="order-commune" name="commune" required>
+                  <option value="">اختر البلدية</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>نوع التوصيل *</label>
+              <div class="delivery-options">
+                <div class="delivery-option">
+                  <input type="radio" id="home-delivery" name="deliveryType" value="home" required>
+                  <label for="home-delivery">توصيل للمنزل</label>
+                </div>
+                <div class="delivery-option">
+                  <input type="radio" id="office-pickup" name="deliveryType" value="office" required>
+                  <label for="office-pickup">استلام من المكتب</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">ملاحظات إضافية (اختياري)</label>
+              <textarea id="notes" name="notes" rows="3" placeholder="أي تفاصيل إضافية حول الطلب..."></textarea>
+            </div>
+
+            <div class="order-total">
+              <div class="total-row">
+                <span>المجموع:</span>
+                <span id="order-total-price">0 DA</span>
+              </div>
+            </div>
+
+            <button type="submit" class="confirm-order-btn">تأكيد الطلب</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="social-media">
+        <h3>تابعنا على</h3>
+        <div class="social-links">
+          <a href="https://www.facebook.com" target="_blank" class="social-link facebook">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/vnnv.store/?utm_source=ig_web_button_share_sheet" target="_blank" class="social-link instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://www.tiktok.com" target="_blank" class="social-link tiktok">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.321 5.562a5.122 5.122 0 01-.443-.258 6.228 6.228 0 01-1.137-.966c-.849-.849-1.154-1.606-1.24-2.838h-3.089v12.966c0 .515-.082 1.029-.246 1.519a3.793 3.793 0 01-3.521 2.324c-2.096 0-3.793-1.697-3.793-3.793s1.697-3.793 3.793-3.793c.397 0 .783.061 1.145.175V7.533a6.793 6.793 0 00-1.145-.097c-3.793 0-6.862 3.069-6.862 6.862s3.069 6.862 6.862 6.862 6.862-3.069 6.862-6.862V8.998a9.186 9.186 0 005.031 1.507V7.398a6.228 6.228 0 01-2.017-.836z"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+          <a href="https://wa.me/213784692839" target="_blank" class="social-link whatsapp">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.473 3.085"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-text">
+        <p>&copy; 2025 VNNV - All rights reserved</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
